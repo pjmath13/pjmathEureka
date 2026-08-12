@@ -1,0 +1,37 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: eureka-server
+  boot:
+    admin:
+      context-path: /admin
+      discovery:
+        enabled: true
+      routes:
+        endpoints: env, metrics, info, prometheus, health, loggers
+eureka:
+  instance:
+    hostname: localhost
+    lease-renewal-interval-in-seconds: 30
+  client:
+    register-with-eureka: false # Server doesn't need to register itself
+    fetch-registry: false        # Registry is generated locally
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+
+logging:
+  level:
+    root: INFO
+  file:
+    name: logs/eureka.log
+# Expose Actuator endpoints so Spring Boot Admin can monitor the discovery server itself
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,metrics,info,env,loggers"
+  endpoint:
+    health:
+      show-details: always
